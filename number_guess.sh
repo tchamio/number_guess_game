@@ -33,7 +33,7 @@ guess_number(){
   
   guess=1
 
-  until [[ !$number =~ [0-9]+ ]]
+  until [[ $number =~ [0-9]+ ]]
   do
     echo "That is not an integer, guess again:"
     read number
