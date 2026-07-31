@@ -8,7 +8,8 @@ guess_number(){
 
   #Check if user with username exist in the database
   user_id="$($PSQL "select user_id from users where username = '$username';" )"
-
+  
+  echo $user_id
   if [[ -z "$user_id" ]]
   then
     #if no
@@ -33,19 +34,12 @@ guess_number(){
   
   guess=1
 
-  until [[ $number =~ [0-9]+ ]]
-  do
-      echo "That is not an integer, guess again:"
-      read number
-      ((guess++))
-      echo $guess
-  done
-
-  echo $secret_number
-
   until [[ $number -eq $secret_number ]]
   do
-    if [[ $number -gt $secret_number  ]]
+    if [[ ! $number =~ [0-9]+ ]]
+    then
+      echo "That is not an integer, guess again:"
+    elif [[ $number -gt $secret_number  ]]
     then
       echo "It's lower than that, guess again:"
     else
@@ -56,7 +50,7 @@ guess_number(){
     ((guess++))
   done
   
-  save_game="$($PSQL "insert into games(user_id, guesses) values($user_id, $guess)")"
+  save_game="$($PSQL "insert into games(user_id, guesses) values("$user_id", $guess)")"
   
   echo "You guessed it in $guess tries. The secret number was $secret_number. Nice job!"
 }
