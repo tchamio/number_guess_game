@@ -9,7 +9,6 @@ guess_number(){
   #Check if user with username exist in the database
   user_id="$($PSQL "select user_id from users where username = '$username';" )"
   
-  echo $user_id
   if [[ -z "$user_id" ]]
   then
     #if no
@@ -34,17 +33,21 @@ guess_number(){
   
   guess=1
 
+  until [[ !$number =~ [0-9]+ ]]
+  do
+    echo "That is not an integer, guess again:"
+    read number
+  done
+
   until [[ $number -eq $secret_number ]]
   do
-    if [[ ! $number =~ [0-9]+ ]]
-    then
-      echo "That is not an integer, guess again:"
-    elif [[ $number -gt $secret_number  ]]
+    if [[ $number -gt $secret_number  ]]
     then
       echo "It's lower than that, guess again:"
     else
       echo "It's higher than that, guess again:"
     fi
+
     read number
 
     ((guess++))
