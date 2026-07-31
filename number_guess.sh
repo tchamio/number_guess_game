@@ -1,6 +1,6 @@
 #!/bin/bash
 
-PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c"
+PSQL="psql --username=freecodecamp --dbname=number_guess -t -c"
 
 guess_number(){
   echo "Enter your username:"
@@ -8,24 +8,30 @@ guess_number(){
 
   #Check if user with username exist in the database
   user_id="$($PSQL "select user_id from users where username = '$username';" )"
-  
   if [[ -z "$user_id" ]]
   then
-    #if no
-    #prompt welcome message
-    save_user="$($PSQL "insert into users(username) values('$username');")"
-    echo "Welcome, $username! It looks like this is your first time here."
-  else
-    #if yes
-    #prompt the user games infos
-    user_games="$($PSQL "select count(user_id) from games where user_id = $user_id")"
-    best_guess="$($PSQL "select min(guesses) from games where user_id = $user_id")"
 
-    echo "Welcome back, $username! You have played $user_games games, and your best game took $best_guess guesses."
-  fi
+    echo "Welcome, $username! It looks like this is your first time here."
+    save_user="$($PSQL "insert into users(username) values('$username');")"
+    user_id="$($PSQL "select user_id from users where username = '$username';" )"
+  
+  else
+
+    user_games="$($PSQL "select count(games.user_id), min(guesses), username from games inner join users on games.user_id = users.user_id where games.user_id = $user_id group by users.username;")"
+
+    if [[ -z "$user_games" ]]
+    then
+      echo "Welcome back, $username! You have played 0 games, and your best game took 0 guesses."
+    else
+      echo "$user_games" | sed 's/ [ | ]/ /g' | while IFS=" " read user_games best_guess username
+      do
+        echo "Welcome back, $username! You have played $user_games games, and your best game took $best_guess guesses."
+      done
+    fi
+  fi  
 
   #create secret number
-  secret_number=$(( RANDOM % 1000))
+  secret_number=$(( RANDOM % 1000 ))
 
   #prompt game starting line
   echo "Guess the secret number between 1 and 1000:"
@@ -52,8 +58,8 @@ guess_number(){
 
     ((guess++))
   done
-  
-  save_game="$($PSQL "insert into games(user_id, guesses) values("$user_id", $guess)")"
+
+  save_game="$($PSQL "insert into games(user_id, guesses) values($user_id, $guess)")"
   
   echo "You guessed it in $guess tries. The secret number was $secret_number. Nice job!"
 }

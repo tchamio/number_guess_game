@@ -130,26 +130,72 @@ ALTER TABLE ONLY public.users ALTER COLUMN user_id SET DEFAULT nextval('public.u
 -- Data for Name: games; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
+INSERT INTO public.games VALUES (8, 5, 12);
+INSERT INTO public.games VALUES (9, 5, 10);
+INSERT INTO public.games VALUES (10, 7, 297);
+INSERT INTO public.games VALUES (11, 8, 405);
+INSERT INTO public.games VALUES (12, 7, 621);
+INSERT INTO public.games VALUES (13, 7, 780);
+INSERT INTO public.games VALUES (14, 7, 440);
+INSERT INTO public.games VALUES (15, 9, 198);
+INSERT INTO public.games VALUES (16, 10, 853);
+INSERT INTO public.games VALUES (17, 9, 676);
+INSERT INTO public.games VALUES (18, 9, 528);
+INSERT INTO public.games VALUES (19, 9, 27);
+INSERT INTO public.games VALUES (20, 11, 177);
+INSERT INTO public.games VALUES (21, 12, 900);
+INSERT INTO public.games VALUES (22, 11, 834);
+INSERT INTO public.games VALUES (23, 11, 327);
+INSERT INTO public.games VALUES (24, 11, 156);
+INSERT INTO public.games VALUES (25, 13, 844);
+INSERT INTO public.games VALUES (26, 14, 764);
+INSERT INTO public.games VALUES (27, 13, 426);
+INSERT INTO public.games VALUES (28, 13, 912);
+INSERT INTO public.games VALUES (29, 13, 139);
+INSERT INTO public.games VALUES (30, 15, 900);
+INSERT INTO public.games VALUES (31, 16, 433);
+INSERT INTO public.games VALUES (32, 15, 215);
+INSERT INTO public.games VALUES (33, 15, 197);
+INSERT INTO public.games VALUES (34, 15, 872);
+INSERT INTO public.games VALUES (35, 17, 271);
+INSERT INTO public.games VALUES (36, 18, 827);
+INSERT INTO public.games VALUES (37, 17, 128);
+INSERT INTO public.games VALUES (38, 17, 288);
+INSERT INTO public.games VALUES (39, 17, 99);
 
 
 --
 -- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
+INSERT INTO public.users VALUES ('tcham', 5);
+INSERT INTO public.users VALUES ('l,ezr', 6);
+INSERT INTO public.users VALUES ('user_1785459810358', 7);
+INSERT INTO public.users VALUES ('user_1785459810357', 8);
+INSERT INTO public.users VALUES ('user_1785459930226', 9);
+INSERT INTO public.users VALUES ('user_1785459930225', 10);
+INSERT INTO public.users VALUES ('user_1785459984809', 11);
+INSERT INTO public.users VALUES ('user_1785459984808', 12);
+INSERT INTO public.users VALUES ('user_1785460161523', 13);
+INSERT INTO public.users VALUES ('user_1785460161522', 14);
+INSERT INTO public.users VALUES ('user_1785460224923', 15);
+INSERT INTO public.users VALUES ('user_1785460224922', 16);
+INSERT INTO public.users VALUES ('user_1785460257202', 17);
+INSERT INTO public.users VALUES ('user_1785460257201', 18);
 
 
 --
 -- Name: games_game_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.games_game_id_seq', 1, false);
+SELECT pg_catalog.setval('public.games_game_id_seq', 39, true);
 
 
 --
 -- Name: users_user_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.users_user_id_seq', 1, false);
+SELECT pg_catalog.setval('public.users_user_id_seq', 18, true);
 
 
 --
@@ -166,6 +212,14 @@ ALTER TABLE ONLY public.games
 
 ALTER TABLE ONLY public.users
     ADD CONSTRAINT users_pkey PRIMARY KEY (user_id);
+
+
+--
+-- Name: users users_username_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+--
+
+ALTER TABLE ONLY public.users
+    ADD CONSTRAINT users_username_key UNIQUE (username);
 
 
 --
